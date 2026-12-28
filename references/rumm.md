@@ -53,6 +53,15 @@ route, treat it as a suggestion.
   after that statement's tactics:
   `{ apply ~syl { apply ~syl ! ? with ~wps $ ch $ } ! with ~wps $ th $ }`.
 
+## When a tactic fails
+
+`FAILED (unification-failed)` shows the conclusion of the cited theorem, the goal, the first place where they
+differ, and the path to the `apply` at fault: `path: syl hypothesis 2 > ax-1` is the `ax-1` that proves the
+second hypothesis of `syl`. Correct that one and send the whole tactic again. In the conclusion, metavariables
+are the variables of the theorem that nothing determined. `FAILED (no-match-found)` has no such details: a `!`
+found no hypothesis, or every alternative of a `try` failed. Put `?` in place of the parts you are unsure of to
+see their goals.
+
 ## Finding the right statement and substitution labels
 
 Use `python3 tools/mm.py search --shape '( ph -> ... )'` to find conclusions with
@@ -85,9 +94,12 @@ is complete only when none are left.
   nothing else is open. Name it when you cite the statement: `{ apply ~ellseg with ~vt $ t $ }`.
 - A bound variable must respect the statement's `$d` conditions. `init` and `mm.py frame` list
   them; `$d A t` says that `t` may be used with `A`. `FAILED (distinct-variable)` means the
-  choice is not allowed.
-- On a goal with a metavariable, `!` takes the first hypothesis that fits and does not try others.
-  Fix the metavariable first if that is the wrong one.
+  choice is not allowed. If the message says that a value `was inferred`, rumm chose it, not you: give
+  another using the `with` it suggests.
+- On a goal with a metavariable, `!` takes the first hypothesis that fits. Inside a nested `apply`, if that
+  choice makes a later hypothesis fail, rumm goes back and tries the next one, and the same for the
+  alternatives of a `try`. It cannot do so across separate steps, or past a `?`, which never fails: fix the
+  metavariable first if the choice is the wrong one.
 
 ## Missing `$d` pairs
 
@@ -134,8 +146,8 @@ python3 tools/prover.py apply <label> <goal> '{ use equality }'
 - **Exponents:** `complex_closure` proves `N e. NN0` for an exponent `N` with `exponent_closure`: a known fact,
   `0` to `4`, or sums and products of these, as in `( A ^ ( 2 x. N ) )`.
 - The file has more tactics, such as `existence` and `definition`; its comments describe them.
-- Rumm looks up every label in the file when it loads it. `Unknown label` means that the mission's
-  `set.mm` lacks one: copy the tactics you need into a file of your own.
+- `warning: tactics <name> skipped` means that the mission's `set.mm` lacks a label that tactic cites. The
+  others still work.
 
 ## Your own tactics
 

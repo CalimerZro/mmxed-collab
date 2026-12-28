@@ -6,7 +6,7 @@
 // extended reals_closure, and added complex_closure with its helpers, of which exponent_closure
 // also accepts sums and products.
 //
-// Rumm looks up every label below when it loads the file, so all must exist in the mission's set.mm.
+// Rumm skips, with a warning, each tactic below that cites a label the mission's set.mm lacks.
 
 // Fetch hypotheses from the hypothesis or the 'antecedent' part of the goal
 // This is useful to prove theorems written in the 'deduction' form.

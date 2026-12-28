@@ -10,8 +10,8 @@ METAMATH_REPO=https://github.com/metamath/metamath-exe
 METAMATH_REV=580b4bd5ae6f2a0d746398b0033cddccba1b418b
 KNIFE_REPO=https://github.com/metamath/metamath-knife
 KNIFE_REV=5268bcfccbbea251e9b24568938c184ee17fb604   # v0.3.9
-RUMM_REPO=https://github.com/tirix/rumm
-RUMM_REV=6e3ab4c30058f65beeff55299a55d4d9000ed0d7    # has `rumm serve`; master does not
+RUMM_REPO=https://github.com/jorge-agra/rumm
+RUMM_REV=968273463240d5f5e9718f75655c3b99156c8b05    # branch workvars-squashed; master has no `rumm serve`
 mkdir -p "$BIN" "$SRC"
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "$1 is needed: $2" >&2; exit 1; }; }
